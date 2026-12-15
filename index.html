@@ -1235,6 +1235,16 @@
       .hero-focus-line { font-size: 0.62rem; letter-spacing: 0.12em; gap: 10px; }
     }
 
+    /* --- focus line: separators travel with the next item, never dangle --- */
+    .hero-focus-line .fx { white-space: nowrap; }
+    .hero-focus-line .fx + .fx::before { content: "·"; margin: 0 0.62em; color: var(--ln-strong); }
+    .hero-focus-line i { display: none; }
+
+    @media (max-width: 720px) {
+      .hero-focus-line .fx + .fx::before { content: none; }
+      .hero-focus-line { column-gap: 14px; row-gap: 7px; }
+    }
+
   </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
@@ -1315,7 +1325,7 @@
         </div>
 
         <div class="hero-bottom-row">
-          <p class="hero-focus-line rv in" style="--d:0.45s"><b>02 — Focus</b> SOC &amp; threat hunting <i>·</i> pentesting <i>·</i> network analysis <i>·</i> SIEM <span class="ar">شغلي الأساسي</span></p>
+          <p class="hero-focus-line rv in" style="--d:0.45s"><b>02 — Focus</b> <span class="fx">SOC &amp; threat hunting</span><span class="fx">pentesting</span><span class="fx">network analysis</span><span class="fx">SIEM</span> <span class="ar">شغلي الأساسي</span></p>
           <span class="hand hero-hand rv in" style="--d:0.5s">start here<span class="arw">↘</span></span>
         </div>
       </div>
