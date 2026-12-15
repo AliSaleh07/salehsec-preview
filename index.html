@@ -1062,6 +1062,179 @@
     .sculpt-line .shape-pill { padding: 4px 8px; font-size: 0.54rem; }
     @media (min-width: 900px) { .pv { max-width: 78%; } }
 
+    /* ============================================================
+       POLISH LAYER — type scale, accent discipline, card grid,
+       one vertical rhythm. Palette and font families unchanged.
+       ============================================================ */
+    :root, html.theme-beige, html.dark {
+      --t-micro: 0.6rem;     /* uppercase mono labels */
+      --t-meta: 0.74rem;     /* mono values and meta lines */
+      --t-body: 0.95rem;     /* sans body copy */
+      --trk: 0.18em;
+      --sp-section: clamp(80px, 8vw, 128px);
+      --sp-head: 14px;
+      --sp-lead: 34px;
+      --sp-comp: 16px;
+      --maxw: 1260px;
+      --pad-x: 5vw;
+    }
+
+    /* --- one section rhythm, shared by cream sections and ink bands --- */
+    section.sec { padding: var(--sp-section) var(--pad-x); }
+    .marquee-wrap { padding: clamp(56px, 6vw, 88px) 0; }
+
+    /* --- type: three steps, no zoo --- */
+    .kicker { font: 500 var(--t-micro)/1 var(--mono); letter-spacing: 0.24em; margin: 0 0 var(--sp-head); gap: 10px; }
+    .kicker::before { width: 26px; }
+    h2.sec-title {
+      font-size: clamp(2.05rem, 4.4vw, 3.5rem); line-height: 1.04;
+      letter-spacing: -0.022em; margin-bottom: var(--sp-head);
+    }
+    .hero-identity h1 { line-height: 0.92; letter-spacing: -0.035em; }
+    .sec-lead {
+      font: 400 var(--t-body)/1.72 var(--sans); letter-spacing: 0;
+      color: var(--mu); max-width: 54ch; margin: 0 0 var(--sp-lead);
+    }
+    .hero-quote { max-width: 30ch; margin-bottom: 26px; }
+    .hero-sub { font: 500 0.72rem var(--mono); letter-spacing: 0.2em; }
+
+    /* --- optical: the italic accent sits tight to the roman --- */
+    h1 em.accent, h2 em.accent, .pcard-name em { letter-spacing: -0.008em; padding-right: 0.05em; }
+
+    /* --- accent discipline: blue marks the section, not every label --- */
+    #statsGrid .stat-val { color: var(--fg); }
+    #statsGrid .cell:first-child .stat-val { color: var(--ac); }
+    .pcard-tag { color: var(--mu); }
+    .pcard-tag .pdot { background: var(--ac); }
+    .pl-go { color: var(--mu); }
+    .plist-row:hover .pl-go { color: var(--ac); }
+    .pillar-tag { color: var(--mu); }
+
+    /* --- cards: tighter radius, calmer shadow, one baseline grid --- */
+    .projects-stack { gap: 14px; }
+    .pcard {
+      border-radius: 18px; padding: 26px 26px 24px;
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.035), 0 18px 40px -34px rgba(20, 20, 19, 0.5);
+    }
+    .pcard:hover { box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 22px 44px -32px rgba(20, 20, 19, 0.45); }
+    .pdot { width: 6px; height: 6px; }
+    .pcard-name { margin: 11px 0 8px; }
+    .pcard-tagline { font: 400 var(--t-body)/1.62 var(--sans); }
+    .pspec { margin-top: 18px; }
+    .prow {
+      display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 18px;
+      align-items: baseline; padding: 11px 0; border-top: 1px solid var(--ln);
+    }
+    .pk { font: 500 var(--t-micro) var(--mono); letter-spacing: var(--trk); }
+    .pv { font: 400 var(--t-meta)/1.6 var(--mono); text-align: right; max-width: none; justify-self: stretch; }
+    .pcard-cta { margin-top: 20px; }
+    .pcard-cta .btn-primary, .pcard-cta .btn-outline { padding: 11px 18px; font-size: var(--t-micro); letter-spacing: 0.14em; }
+
+    /* --- the quieter repository list shares the same grid --- */
+    .plist { margin-top: 36px; }
+    .plist-head { font: 500 var(--t-micro) var(--mono); letter-spacing: var(--trk); margin-bottom: 10px; }
+    .plist-note { font: 400 var(--t-meta)/1.75 var(--mono); margin-bottom: 14px; }
+    .plist-row {
+      grid-template-columns: 40px minmax(0, 1fr) minmax(0, 0.95fr) 92px;
+      gap: 16px; align-items: baseline; padding: 14px 2px;
+    }
+    .pl-num { font: 500 var(--t-micro) var(--mono); }
+    .pl-name { font-size: 1.05rem; }
+    .pl-tech { font: 400 var(--t-meta) var(--mono); text-align: right; }
+    .pl-go { font: 500 var(--t-micro) var(--mono); letter-spacing: 0.14em; text-align: right; }
+
+    /* --- nav pill proportions and container edge --- */
+    .nav-inner { max-width: var(--maxw); margin-inline: auto; padding: 14px var(--pad-x); }
+    .nav-pill { padding: 6px 6px 6px 18px; gap: 12px; }
+    .np-link { font-size: var(--t-micro); letter-spacing: 0.14em; }
+    .np-btn { width: 34px; height: 34px; }
+
+    /* --- footer sits on the same edge as the sections --- */
+    footer {
+      max-width: var(--maxw); padding: 28px var(--pad-x) calc(30px + env(safe-area-inset-bottom, 0px));
+      font-size: var(--t-micro); letter-spacing: 0.16em;
+    }
+
+    /* --- supporting blocks use the same two mono steps --- */
+    #statsGrid .stat-cap { font-size: var(--t-micro); letter-spacing: var(--trk); margin-top: 12px; }
+    .jb-strip { margin-top: 30px; }
+    .jb-left h4 { font-size: 0.95rem; }
+    .jb-left p { font-size: var(--t-meta); }
+    .jb-tags span { font-size: var(--t-micro); }
+    #credentials .cred-main h3 { font-size: 1.02rem; }
+    #credentials .cred-main p { font-size: var(--t-meta); }
+    #credentials .cred-idx { font-size: var(--t-micro); }
+    .band-tele { font: 400 var(--t-meta)/1.85 var(--mono); }
+    .band-tele small { font-size: 0.58rem; letter-spacing: 0.18em; opacity: 0.78; }
+    .hero-focus-line { font-size: var(--t-micro); letter-spacing: 0.16em; }
+    .hand { font-size: 1.32rem; }
+    .pv-chip { font-size: 0.56rem; letter-spacing: 0.14em; }
+
+    /* --- phone: label above value, no cramped two-column table --- */
+    @media (max-width: 720px) {
+      .prow { grid-template-columns: 1fr; gap: 5px; padding: 10px 0; }
+      .pv { text-align: left; justify-self: start; }
+      .plist-row { grid-template-columns: 30px minmax(0, 1fr); row-gap: 6px; padding: 13px 2px; }
+      .pl-tech { grid-column: 2; text-align: left; }
+      .pl-go { grid-column: 2; text-align: left; }
+      .sec-lead { max-width: none; }
+      section.sec { padding: clamp(64px, 12vw, 96px) var(--pad-x); }
+    }
+
+    /* ============================================================
+       POLISH LAYER 2 — measure, edges, small finishes
+       ============================================================ */
+    .about-copy { font: 400 clamp(1rem, 1.35vw, 1.08rem)/1.72 var(--sans); max-width: 62ch; }
+    .about-copy p { margin: 0 0 16px; }
+    .about-copy a {
+      color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 3px; text-decoration-color: var(--ln-strong);
+      font-style: italic;
+    }
+    .about-copy a:hover { color: var(--ac); text-decoration-color: var(--ac); }
+
+    /* the statement marquee fades at the container edge instead of cutting */
+    .statement-ribbon {
+      margin: 56px 0 48px; padding: 12px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .statement-track p { line-height: 1.04; }
+
+    /* arabic never takes latin tracking */
+    .kicker .ar, .np-ar, .mobile-drawer a em.ar { letter-spacing: 0; word-spacing: 0; }
+    .kicker .ar { font-size: 0.78rem; opacity: 0.85; }
+    .hero-focus-line { font-size: 0.66rem; letter-spacing: 0.14em; gap: 12px; }
+    .hero-focus-line .ar { padding-left: 14px; border-left: 1px solid var(--ln-strong); }
+
+    .plist-head span:last-child { font-variant-numeric: tabular-nums; color: var(--mu); }
+    #statsGrid .stat-cap { white-space: nowrap; }
+    #credentials .sec-lead { font-size: var(--t-body); max-width: 56ch; margin-bottom: 26px; }
+    .band .kicker, .band .band-tele { letter-spacing: 0.14em; }
+    footer { gap: 12px 24px; }
+    @media (max-width: 720px) {
+      #statsGrid .stat-cap { white-space: normal; }
+      .hero-focus-line .ar { padding-left: 0; border-left: 0; }
+    }
+
+    /* --- arrows: never orphaned, always on the label's line --- */
+    .arw {
+      display: inline-block; margin-left: 0.42em; font-size: 0.9em; line-height: 1;
+      font-weight: 400; letter-spacing: 0; transform: translateY(0.05em);
+      white-space: nowrap; unicode-bidi: isolate;
+    }
+    .btn-primary, .btn-outline { gap: 0; white-space: nowrap; justify-content: center; }
+    .pl-go, .top-btn, .hand, .hand-row, .np-link { white-space: nowrap; }
+    .plist-row .pl-go { justify-self: end; }
+
+    /* --- phone nav: one menu button, not two; pause keeps its label --- */
+    @media (max-width: 900px) {
+      .menu-btn { display: none !important; }
+      .sculpt-pause #pause3DTxt { display: inline !important; }
+      .sculpt-pause { font-size: 0.56rem; letter-spacing: 0.12em; }
+      .hero-focus-line { font-size: 0.62rem; letter-spacing: 0.12em; gap: 10px; }
+    }
+
   </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
@@ -1134,7 +1307,7 @@
             <span class="sculpt-lbl">Sculpture</span>
             <div class="shape-pills" id="shapePills" role="group" aria-label="3D Sculpture Selector"><button type="button" class="shape-pill on" data-shape="0">01 Shield</button><button type="button" class="shape-pill" data-shape="1">02 Padlock</button><button type="button" class="shape-pill" data-shape="2">03 Fingerprint</button><button type="button" class="shape-pill" data-shape="3">04 Knot</button></div>
             <button type="button" class="pill-btn sculpt-pause" id="btnPause3D" aria-pressed="false" title="Pause the 3D sculpture">
-              <span id="pause3DIc">Ⅱ</span>
+              <span id="pause3DIc">II</span>
               <span id="pause3DTxt" class="lbl-hide">Pause</span>
             </button>
             <span class="webgl-hint" id="shapeHint" hidden></span>
@@ -1143,7 +1316,7 @@
 
         <div class="hero-bottom-row">
           <p class="hero-focus-line rv in" style="--d:0.45s"><b>02 — Focus</b> SOC &amp; threat hunting <i>·</i> pentesting <i>·</i> network analysis <i>·</i> SIEM <span class="ar">شغلي الأساسي</span></p>
-          <span class="hand hero-hand rv in" style="--d:0.5s">start here ↘</span>
+          <span class="hand hero-hand rv in" style="--d:0.5s">start here<span class="arw">↘</span></span>
         </div>
       </div>
 
@@ -1207,7 +1380,7 @@
       <p class="sec-lead rv">Three services I run on my own server, and the repositories in my GitHub. One card per thing, so each one is checkable in seconds.</p>
 
       <div class="projects-stack" id="projectsGrid"></div>
-      <div class="hand hand-row">one card, one thing ↗</div>
+      <div class="hand hand-row">one card, one thing<span class="arw">↗</span></div>
     </section>
 
     <!-- 4. CREDENTIALS -->
@@ -1322,7 +1495,7 @@
       </div>
 
       <div class="contact-links rv" id="contactLinks"></div>
-      <div class="hand hand-row">say hi ↗</div>
+      <div class="hand hand-row">say hi<span class="arw">↗</span></div>
     </section>
   </main>
 
@@ -1667,18 +1840,18 @@ statements: [
           <div class="prow"><span class="pk">Status</span><span class="pv soft">Live · ${esc(hostOf(p.liveUrl))}</span></div>
         </div>
         <div class="pcard-cta">
-          <a class="btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Open it ↗</a>
-          <a class="btn-outline" href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          <a class="btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Open it<span class="arw">↗</span></a>
+          <a class="btn-outline" href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">Repository<span class="arw">↗</span></a>
         </div>
       </article>`).join("") +
       `<div class="plist">
-        <p class="plist-head"><span>Also on my GitHub</span><span>${repoP.length}</span></p>
+        <p class="plist-head"><span>Also on my GitHub</span><span>${String(repoP.length).padStart(2, "0")} repos</span></p>
         <p class="plist-note">Repositories in my GitHub profile. The three services above are the ones I actually run.</p>
         ${repoP.map((p, i) => `<a class="plist-row" href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">
           <span class="pl-num">0${i + 1}</span>
           <span class="pl-name">${esc(p.title)}</span>
           <span class="pl-tech">${esc(p.tech)}</span>
-          <span class="pl-go">Repository ↗</span>
+          <span class="pl-go">Repository<span class="arw">↗</span></span>
         </a>`).join("")}
       </div>`;
 
