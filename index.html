@@ -1245,6 +1245,38 @@
       .hero-focus-line { column-gap: 14px; row-gap: 7px; }
     }
 
+    /* --- phone header: name, pill and menu button get real separation --- */
+    .brand-dot { display: none; }
+    #pause3DIc { display: none !important; }
+    .sculpt-pause #pause3DTxt { display: inline !important; }
+
+    @media (max-width: 640px) {
+      .nav-inner { gap: 12px; padding: 12px 4vw; }
+      .nav-pill {
+        background: none; border: 0; box-shadow: none; padding: 0; gap: 10px;
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+      }
+      .np-link {
+        padding: 9px 15px; border-radius: 999px;
+        background: var(--glass); border: 1px solid var(--ln-strong);
+        box-shadow: 0 6px 18px -16px rgba(0, 0, 0, 0.4);
+      }
+      .np-btn { width: 38px; height: 38px; border: 1px solid var(--ln-strong); }
+      #home { padding-bottom: 0; }
+      .hero-inner { padding-bottom: 12px; }
+    }
+
+    /* --- focus line: equal gaps, arabic gloss on its own line --- */
+    @media (max-width: 720px) {
+      .hero-focus-line {
+        display: grid; grid-template-columns: repeat(2, max-content);
+        column-gap: 22px; row-gap: 9px; align-items: baseline;
+      }
+      .hero-focus-line b { grid-column: 1 / -1; }
+      .hero-focus-line .ar { grid-column: 1 / -1; }
+      .hero-focus-line .fx + .fx::before { content: none; }
+    }
+
   </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
